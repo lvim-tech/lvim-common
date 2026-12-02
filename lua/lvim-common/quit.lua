@@ -8,9 +8,8 @@
 --
 ---@module "lvim-common.quit"
 
--- lvim-ui is required lazily inside M.open (the only entry that needs it) so the lvim-common
--- aggregate — and its gx / colorcolumn modules, which don't touch lvim-ui — still load when
--- lvim-ui is absent; only opening the dialog then reports the missing dependency.
+-- lvim-ui is a required dependency; it is required inside the functions that draw, so loading the
+-- lvim-common aggregate does not load the UI toolkit before the dialog is opened.
 
 local M = {}
 
