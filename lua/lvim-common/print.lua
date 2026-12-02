@@ -645,12 +645,7 @@ end
 --- Print button. Switching the target to another printer loads THAT printer's settings.
 ---@param range? integer[]
 function M.open(range)
-    local ok_ui, ui = pcall(require, "lvim-ui")
-    if not ok_ui then
-        local msg = "lvim-ui not found — the print dialog needs it (:LvimPrint pdf / printer still work)"
-        notify(msg, vim.log.levels.ERROR)
-        return
-    end
+    local ui = require("lvim-ui")
     -- Open at once on what is known; the full list arrives in the background (see `printer_cache`).
     local known = printers_now()
     local dest_of = {} ---@type table<string, string>  target label → CUPS destination
