@@ -17,10 +17,10 @@ end
 function M.check()
     health.start("lvim-common")
 
-    if vim.fn.has("nvim-0.12") == 1 then
-        health.ok("Neovim >= 0.12")
+    if vim.fn.has("nvim-0.13") == 1 then
+        health.ok("Neovim >= 0.13")
     else
-        health.error("Neovim >= 0.12 required")
+        health.error("Neovim >= 0.13 required")
     end
     if has("lvim-utils.utils") then
         health.ok("lvim-utils (base) is available")

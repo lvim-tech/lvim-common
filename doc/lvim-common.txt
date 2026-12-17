@@ -29,7 +29,7 @@ under one plugin, among them:
 ==============================================================================
 2. REQUIREMENTS                                         *lvim-common-requirements*
 
-- Neovim >= 0.12.x
+- Neovim >= 0.13.x
 - lvim-utils (base — gx uses it)
 - lvim-ui (the quit dialog builds on its float toolkit)
 - for :LvimPrint: a Chromium-family browser (chromium, google-chrome, brave,

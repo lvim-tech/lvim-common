@@ -29,7 +29,7 @@ one plugin:
 
 ## Requirements
 
-Requires **Neovim >= 0.12.x**, [lvim-utils](https://github.com/lvim-tech/lvim-utils) (base — gx uses it) and
+Requires **Neovim >= 0.13.x**, [lvim-utils](https://github.com/lvim-tech/lvim-utils) (base — gx uses it) and
 [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the quit dialog builds on its float toolkit).
 
 `:LvimPrint` also needs a Chromium-family browser (chromium, google-chrome, brave or edge — Firefox has no
