@@ -1,6 +1,6 @@
 -- lvim-common.gx: universal "open under cursor" — resolves URLs, local paths (with optional
 -- :line:col suffix), bare domain/repo references, and file-manager buffers (neo-tree,
--- nvim-tree, oil, mini.files, netrw) via registered adapters, then falls back to a proximity
+-- nvim-tree, oil, mini.files) via registered adapters, then falls back to a proximity
 -- scan of nearby lines. Reads its live config from `config.gx` (merged in place by setup).
 --
 -- The suite's own tree, lvim-files, is NOT a built-in adapter here (that would make gx aware of
@@ -394,27 +394,6 @@ local function adapter_mini_files()
     }
 end
 
---- Adapter for the built-in netrw file browser.
---- Parses the entry name from the current line, stripping netrw's
---- leading line-number prefix.
----@return GxAdapter
-local function adapter_netrw()
-    return {
-        name = "netrw",
-        detect = function(ctx)
-            return ctx.filetype == "netrw"
-        end,
-        get = function(ctx)
-            local line = (ctx.line or ""):gsub("^%s*[%d%.]+%s*", "")
-            local name = line:match("^(%S+)")
-            if name and name ~= "" and not is_icon(name) then
-                local dir = vim.b[ctx.bufnr].netrw_curdir or uv.cwd() or ""
-                return { path = normalize(dir .. "/" .. name), type = "unknown" }
-            end
-        end,
-    }
-end
-
 --- Map of adapter name → constructor function used during initialisation.
 ---@type table<string, fun(): GxAdapter>
 local builders = {
@@ -422,7 +401,6 @@ local builders = {
     nvim_tree = adapter_nvim_tree,
     oil = adapter_oil,
     mini_files = adapter_mini_files,
-    netrw = adapter_netrw,
 }
 
 -- ─── adapter registry ─────────────────────────────────────────────────────────

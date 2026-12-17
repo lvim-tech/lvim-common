@@ -7,7 +7,7 @@ one plugin:
   otherwise wrap to a stray cell on a continuation row, with a per-filetype exclusion list for side panels.
 - **gx** — "open under cursor": URLs, local files and directories under the cursor are opened via the system
   opener (or revealed in your file manager). `:GxOpen` / `:GxOpenDiag`, or map `gx`. Built-in file-manager
-  adapters resolve the real path of the entry under the cursor (neo-tree, nvim-tree, oil, mini.files, netrw);
+  adapters resolve the real path of the entry under the cursor (neo-tree, nvim-tree, oil, mini.files);
   the suite's own tree, **lvim-files**, self-registers its adapter from its own `setup()` via
   `require("lvim-common.gx").register_adapter(...)`, so no wiring is needed on either side.
 - **quit** — a quit dialog that lists the unsaved buffers as toggle rows so you can choose which to save before
@@ -121,7 +121,6 @@ require("lvim-common").setup({
             nvim_tree = true,
             oil = true,
             mini_files = true,
-            netrw = true, -- Neovim's built-in file explorer
         },
         -- Register your own file-manager adapter: a flat def
         -- `{ name = "id", detect = function(ctx) … end, get = function(ctx) return { path, type } end }`.

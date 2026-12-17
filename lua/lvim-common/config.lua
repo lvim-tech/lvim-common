@@ -32,7 +32,6 @@ M.gx = {
         nvim_tree = true,
         oil = true,
         mini_files = true,
-        netrw = true,
     },
 
     extra_adapters = {},
